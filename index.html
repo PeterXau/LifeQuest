@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeQuest — RPG Productivity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/animation.css" />
+  </head>
+  <body>
+    <div class="background-orb orb-one"></div>
+    <div class="background-orb orb-two"></div>
+    <div class="background-orb orb-three"></div>
+
+    <div id="loginScreen" class="screen login-screen active">
+      <div class="login-card glass-panel">
+        <div class="logo-badge">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h1>LifeQuest</h1>
+        <p>Turn your growth into an RPG quest. Finish your day, level up, and own your habits.</p>
+        <button id="enterButton" class="btn btn-primary ripple">
+          <i class="fa-solid fa-play"></i>
+          Continue
+        </button>
+      </div>
+    </div>
+
+    <div id="appShell" class="app-shell hidden">
+      <header class="topbar glass-panel">
+        <div class="brand">
+          <div class="logo-badge small">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h2>LifeQuest</h2>
+            <p>Premium productivity RPG</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="coin-pill">
+            <i class="fa-solid fa-coins"></i>
+            <span id="headerCoins">0</span>
+          </div>
+          <button id="themeToggle" class="icon-btn ripple">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </header>
+
+      <nav class="main-nav glass-panel">
+        <button class="nav-btn active" data-view="dashboard"><i class="fa-solid fa-house"></i>Dashboard</button>
+        <button class="nav-btn" data-view="journal"><i class="fa-solid fa-book"></i>Journal</button>
+        <button class="nav-btn" data-view="calendar"><i class="fa-solid fa-calendar"></i>Calendar</button>
+        <button class="nav-btn" data-view="settings"><i class="fa-solid fa-gear"></i>Settings</button>
+      </nav>
+
+      <main class="content">
+        <section id="dashboardView" class="view active">
+          <div class="hero-card glass-panel">
+            <div class="hero-left">
+              <div id="playerAvatar" class="avatar-circle"></div>
+              <div>
+                <h3 id="playerName">Player</h3>
+                <p id="playerRank">Novice</p>
+              </div>
+            </div>
+            <div class="hero-right">
+              <div class="xp-card">
+                <div class="xp-meta">
+                  <span>Level <strong id="levelValue">1</strong></span>
+                  <span id="xpValue">0 XP</span>
+                </div>
+                <div class="progress-bar">
+                  <div id="xpBar" class="progress-fill"></div>
+                </div>
+                <small id="xpHint">0 / 1000 XP to next level</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel glass-panel">
+              <div class="panel-header">
+                <h3><i class="fa-solid fa-fire"></i> Daily Streaks</h3>
+              </div>
+              <div id="streakGrid" class="streak-grid"></div>
+            </div>
+
+            <div class="panel glass-panel">
+              <div class="panel-header">
+                <h3><i class="fa-solid fa-coins"></i> Rewards</h3>
+              </div>
+              <div class="reward-stack">
+                <div class="reward-card">
+                  <span class="reward-label">Coins</span>
+                  <strong id="coinsValue">250</strong>
+                </div>
+                <div class="reward-card">
+                  <span class="reward-label">Perfect Day</span>
+                  <strong id="perfectDayValue">Locked</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid wide">
+            <div class="panel glass-panel">
+              <div class="panel-header">
+                <h3><i class="fa-solid fa-list-check"></i> Daily Quests</h3>
+              </div>
+              <div id="questList" class="quest-list"></div>
+            </div>
+            <div class="panel glass-panel">
+              <div class="panel-header">
+                <h3><i class="fa-solid fa-trophy"></i> Achievements</h3>
+              </div>
+              <div id="achievementList" class="achievement-list"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel glass-panel">
+              <div class="panel-header">
+                <h3><i class="fa-solid fa-chart-line"></i> Statistics</h3>
+              </div>
+              <div id="statsGrid" class="stats-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="journalView" class="view">
+          <div class="panel glass-panel">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-pen-nib"></i> Daily Journal</h3>
+            </div>
+            <form id="journalForm" class="journal-form">
+              <label>
+                Today’s Win
+                <textarea id="journalWin" rows="3"></textarea>
+              </label>
+              <label>
+                Today’s Lesson
+                <textarea id="journalLesson" rows="3"></textarea>
+              </label>
+              <label>
+                Today’s Mistake
+                <textarea id="journalMistake" rows="3"></textarea>
+              </label>
+              <label>
+                Tomorrow’s Goal
+                <textarea id="journalGoal" rows="3"></textarea>
+              </label>
+              <label>
+                Mood
+                <input id="journalMood" type="text" />
+              </label>
+              <label>
+                Notes
+                <textarea id="journalNotes" rows="4"></textarea>
+              </label>
+            </form>
+          </div>
+        </section>
+
+        <section id="calendarView" class="view">
+          <div class="panel glass-panel">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-calendar-days"></i> Completion Calendar</h3>
+            </div>
+            <div id="calendarGrid" class="calendar-grid"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view">
+          <div class="settings-grid">
+            <div class="panel glass-panel">
+              <div class="panel-header">
+                <h3><i class="fa-solid fa-sliders"></i> Preferences</h3>
+              </div>
+              <div class="settings-list">
+                <button id="themeToggleSettings" class="btn btn-secondary ripple">Toggle Theme</button>
+                <button id="resetButton" class="btn btn-danger ripple">Reset Progress</button>
+              </div>
+            </div>
+            <div class="panel glass-panel">
+              <div class="panel-header">
+                <h3><i class="fa-solid fa-cloud-arrow-down"></i> Data</h3>
+              </div>
+              <div class="settings-list">
+                <button id="exportButton" class="btn btn-secondary ripple">Export Data</button>
+                <label class="btn btn-secondary ripple import-label">
+                  Import Data
+                  <input id="importInput" type="file" accept="application/json" />
+                </label>
+              </div>
+            </div>
+            <div class="panel glass-panel">
+              <div class="panel-header">
+                <h3><i class="fa-solid fa-user-circle"></i> Avatar</h3>
+              </div>
+              <div id="avatarOptions" class="avatar-options"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <div id="popupLayer"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/xp.js"></script>
+    <script src="js/achievement.js"></script>
+    <script src="js/quest.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
